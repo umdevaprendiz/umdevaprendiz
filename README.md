@@ -43,65 +43,63 @@ Outside of work, I build AI systems where a wrong answer is costly, and I measur
 
 ### Live
 
-**[FinancialBank](https://financialbank.techoverdrive.com.br)** — a personal finance app that answers one question: how much of this month's money is left? Expenses, category budgets, recurring bills, and real-time alerts. More than 15 people are using it. 🟢 online · [source code](https://github.com/umdevaprendiz/financialbank)
+**[FinancialBank](https://financialbank.techoverdrive.com.br)** — personal finance app that shows how much of this month's money is left. 🟢 online · [source code](https://github.com/umdevaprendiz/financialbank)
 `Java 25` `Spring Boot` `Spring Security` `Apache Kafka` `MySQL` `Flyway` `React + TypeScript` `Docker` `Coolify` `GitHub Actions`
 
-- Events with Kafka: transactional outbox, idempotent consumers, retries, and a dead letter topic.
-- Session stored in the database, CSRF protection, rate limiting, and data export and account deletion (LGPD, Brazil's data protection law).
-- Deployed on a VPS with Coolify, HTTPS, and a daily database backup. 100+ tests (JUnit 5, Testcontainers, Vitest).
+- **Results:** 15+ users in production, 100+ tests, HTTPS and daily backup.
 
 ---
 
-### AI / LLM &amp; data projects
+### AI / LLM & data projects
 
-**[FarmaRAG](https://github.com/umdevaprendiz/farma-rag)** — a chat assistant that answers questions about medicines from real package leaflets, always showing its source and refusing when the leaflet doesn't support an answer. It runs locally, with no paid API.
+**[FarmaRAG](https://github.com/umdevaprendiz/farma-rag)** — answers questions about medicines from real package leaflets, citing sources and refusing when unsure. ✅ done
 `Python` `LangGraph` `FastAPI` `PostgreSQL + pgvector` `Ollama` `React`
 
-- A 6-node LangGraph agent in which code, not the model, validates citations, numbers, and doses.
-- An 80-question benchmark of its own: reranking took the right passage into the first round from 44 to 57 of 70 questions. 435 automated tests.
+- **Results:** right passage in the first round went from 44 to 57 of 70 questions. 435 tests.
 
-**[DevOps Agent](https://github.com/umdevaprendiz/agents-DevOps)** — an AI agent that finds failures in containers, logs, and configuration, explains the cause, and proposes the fix as a git branch for you to review. It runs on a local model, so by default nothing leaves your network. 🟡 in progress
+**[DevOps Agent](https://github.com/umdevaprendiz/agents-DevOps)** — finds failures in containers and logs, explains the cause and proposes the fix as a git branch. 🟡 in progress
 `Python` `Ollama` `Docker` `Git` `GitHub Actions`
 
-- No shell tool, 28 deterministic security rules that work as a CI gate, and permission modes in which "no answer" means "no".
-- Prompt-injection defense: logs and files are treated as data, and the code refuses any proposed fix that adds a medium or high security finding.
-- An evaluation harness with simulated Docker that scores models on 23 scenarios with known causes. 650+ tests, CI on Python 3.10 to 3.13.
+- **Results:** 28 security rules, scored on 23 scenarios. 650+ tests.
 
-**[DataSentinel](https://github.com/umdevaprendiz/data-sentinel-agent)** — an agent that watches business metrics, detects anomalies, investigates the cause, and gives its own opinion. The model proposes and opines; code runs the queries, checks every number, and vetoes any cause it can't confirm.
+**[DataSentinel](https://github.com/umdevaprendiz/data-sentinel-agent)** — detects anomalies in business metrics and investigates the cause. ✅ done
 `Python` `LangGraph` `Ollama` `PostgreSQL + pgvector` `SQLite` `pytest` `GitHub Actions`
 
-- Runs on synthetic data with the cause of each anomaly injected on purpose (20 scenarios), so there is an answer key to measure against.
-- Anomaly detector, drill-down, number verifier (every figure in a report comes from a query the code ran), incident memory on pgvector, a LangGraph graph, and an LLM investigator. 305 tests.
+- **Results:** measured on 20 scenarios with injected causes. 305 tests.
 
-**[Java Mind Agent](https://github.com/umdevaprendiz/java-mind-agent)** — a local assistant for Java questions that runs on your own machine with Ollama and picks models according to your hardware. 🟡 in progress
+**[Java Mind Agent](https://github.com/umdevaprendiz/java-mind-agent)** — local assistant for Java questions that picks models for your hardware. 🟡 in progress
 `Java` `Spring Boot 4` `Spring AI` `Ollama` `React + TypeScript` `Maven`
 
-- Agent loop with tools, a detector for the Java version a question is about, a model catalog based on RAM and GPU, SSE streaming, and an OpenAPI contract. 400+ tests.
+- **Results:** 400+ tests.
 
-**[Code Archaeologist](https://github.com/umdevaprendiz/archaeologist-agent)** — a fully local agent, written in Java, that will find the most problematic parts of a legacy Java system by crossing Git history with code complexity, modernize them on separate branches, and prove with tests that behavior did not change. 🟠 early stage: the Git history reader is done; the other agents are not implemented yet.
+**[Code Archaeologist](https://github.com/umdevaprendiz/archaeologist-agent)** — finds the worst parts of legacy Java and modernizes them on separate branches. 🟠 early stage
 `Java 21` `Spring Boot 4` `picocli` `Maven` `GitHub Actions`
 
-- Safety limits defined from the start: never touches the main branch, never edits the tests that protect the code, builds run in Docker with no network. An audit log and tests that fail the build if credentials leak. 192 tests, CI on Linux, Windows and macOS.
+- **Results:** Git history reader done. 192 tests.
 
-**[Juris.IA](https://github.com/umdevaprendiz/Juris.IA)** — a tool for law students: describe a criminal case and the agent finds the crime and suggests circumstances, citing the article and the phrase from the case behind each one. The sentence itself is always calculated by deterministic code, step by step. The agent is rule-based (legal lexicon and BM25), with no LLM.
+**[Juris.IA](https://github.com/umdevaprendiz/Juris.IA)** — finds the crime in a criminal case and suggests circumstances, citing the article. ✅ done
 `Python` `FastAPI` `Docker` `GitHub Actions` `Playwright`
 
-- 5,271 indexed articles and 316 offense types. Evaluated on 130 case descriptions, 46 search questions (89.1% right at first position), and 17 hand-computed sentencing cases.
+- **Results:** 89.1% right at first position on 46 search questions.
 
-**[churn-prediction-ml](https://github.com/umdevaprendiz/churn-prediction-ml)** — a model that predicts which customers are likely to cancel and turns it into decisions: tuned decision threshold, customer personas, what-if scenarios, and campaign ROI, with an API and a Power BI dashboard. Built on a synthetic dataset.
+**[churn-prediction-ml](https://github.com/umdevaprendiz/churn-prediction-ml)** — predicts which customers are likely to cancel. ✅ done
 `Python` `pandas` `scikit-learn` `FastAPI` `Power BI`
 
-- Three models compared (ROC-AUC 0.80); moving the decision threshold raised recall from 56% to 74%.
+- **Results:** recall raised from 56% to 74%. ROC-AUC 0.80.
 
 ---
 
 ### Other software engineering projects
 
-**[AppStudying](https://github.com/umdevaprendiz/AppStudying)** — a study platform where students organize subjects, track study time, connect with study partners, join groups, and chat in real time. 159 automated tests and CI.
+**[AppStudying](https://github.com/umdevaprendiz/AppStudying)** — study platform with groups and real-time chat. ✅ done
 `Spring Boot` `React` `MySQL` `Docker` `WebSocket`
 
-**[Gestão de Bebidas](https://github.com/umdevaprendiz/gestao-de-bebidas)** — a console system for a drink store's stock and sales, built in plain Java by a group of three for a university course: object-oriented design, custom exceptions, and CSV persistence. 34 JUnit 5 tests.
+- **Results:** 159 tests.
+
+**[Gestão de Bebidas](https://github.com/umdevaprendiz/gestao-de-bebidas)** — console system for a drink store's stock and sales. ✅ done
 `Java 17` `Maven` `JUnit 5`
+
+- **Results:** 34 tests.
 
 ---
 
