@@ -46,7 +46,7 @@ Outside of work, I build AI systems where a wrong answer is costly, and I measur
 **[FinancialBank](https://financialbank.techoverdrive.com.br)** — personal finance app that shows how much of this month's money is left. 🟢 online · [source code](https://github.com/umdevaprendiz/financialbank)
 `Java 25` `Spring Boot` `Spring Security` `Apache Kafka` `MySQL` `Flyway` `React + TypeScript` `Docker` `Coolify` `GitHub Actions`
 
-- **Results:** 15+ users in production, 100+ tests, HTTPS and daily backup.
+- **Results:** Users in production, 100+ tests, Java, MySQL.
 
 ---
 
